@@ -51,6 +51,19 @@ Si cambias los modelos, sube `MODELS_VERSION` en `lib/engine.ts`.
 - **Copiar para tu IA:** genera un texto con instrucciones y la clase, sin clave. Las instrucciones están en `lib/study.ts`.
 - **Clave de API:** OpenAI o Anthropic (`lib/ai.ts`). La petición sale del navegador directa al proveedor. La clave solo se guarda si se marca la casilla, en ese navegador. La política CSP de `next.config.mjs` limita las conexiones a esos dos destinos.
 
-## Licencias
+## Colaborar
 
-TinyASR y sus modelos: Apache 2.0 (`public/engine/LICENSE-tinyasr.txt`). Silero VAD: MIT. Mediabunny: MPL 2.0. Atkinson Hyperlegible Next: OFL.
+Lee [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licencia
+
+El código de este proyecto es [MIT](LICENSE): puedes usarlo, modificarlo y compartirlo, también con fines comerciales, si conservas el aviso de licencia.
+
+Estos componentes mantienen la suya:
+
+| Componente | Licencia |
+|---|---|
+| TinyASR y sus modelos (`public/engine/*.wasm`, `public/models/`), y las partes de `worker.js` y `helper.js` adaptadas de su demo | Apache 2.0, en `public/engine/LICENSE-tinyasr.txt` |
+| Silero VAD (`public/models/silero_vad.onnx.gz`) | MIT |
+| Mediabunny | MPL 2.0 |
+| Atkinson Hyperlegible Next | OFL 1.1 |
