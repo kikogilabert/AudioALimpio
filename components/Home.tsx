@@ -143,6 +143,7 @@ export function Home() {
         </ul>
       </section>
       <footer className="hint">
+        <p>Creado por <a href="https://github.com/kikogilabert" target="_blank" rel="noreferrer">Kiko Gilabert</a>.</p>
         Reconocimiento de voz con <a href="https://github.com/dkaraush/tinyasr">TinyASR</a>, de Telegram. Puede equivocarse: contrasta lo importante con el audio.
       </footer>
     </main>
