@@ -4,6 +4,7 @@ let MEM, H = 0, ctl, runTask, x = null;
 const SPIN = 2000;
 const FILE_BEAM = 0; // 0: el ancho por defecto (4), el más preciso. Se usa con grabaciones completas.
 const LIVE_BEAM = 1; // 1: voraz, el más rápido. Se usa en directo.
+const LIVE_BEAM_TERMS = 4; // Con 1 el motor ignora los términos, así que en directo solo se amplía si los hay.
 let vad = null, para = null;
 const models = {}; // nombre -> puntero
 let session = 0, file = 0;
@@ -127,7 +128,7 @@ const handlers = {
   liveStart(m) {
     drop();
     const l = cstr(m.lang);
-    try { session = withErr((e, n) => x.tinyasr_session_new(models[m.name], l[0], x.tinyasr_clock(), LIVE_BEAM, 0, e, n), 'No se ha podido iniciar'); }
+    try { session = withErr((e, n) => x.tinyasr_session_new(models[m.name], l[0], x.tinyasr_clock(), m.terms ? LIVE_BEAM_TERMS : LIVE_BEAM, 0, e, n), 'No se ha podido iniciar'); }
     finally { free(l); }
     setContext(x.tinyasr_session_set_context, session, m.terms);
     return {};

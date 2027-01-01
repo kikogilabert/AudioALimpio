@@ -92,8 +92,9 @@ export function Home() {
         </div>
         <p className="hint">Elige el idioma en el que se habla. Las palabras sueltas en inglés suelen salir bien, pero las frases enteras en otro idioma pueden perderse.</p>
         <label className="field">
-          <span>Nombres y términos de la asignatura (opcional)</span>
-          <input value={terms} onChange={(e) => setTerms(e.target.value)} placeholder="Gram-Schmidt, autovalor, biestable, VerilUOC" maxLength={400} />
+          <span>Palabras difíciles que se dirán en clase (opcional)</span>
+          <input aria-describedby="terms-hint" value={terms} onChange={(e) => setTerms(e.target.value)} placeholder="Gram-Schmidt, Karnaugh, biestable, VerilUOC" maxLength={400} />
+          <small className="hint" id="terms-hint">Nombres propios, siglas o tecnicismos, separados por comas. Si el modelo duda al oírlos, tendrá en cuenta cómo se escriben. Pon solo los que suelan salir mal.</small>
         </label>
 
         <div className="ways">
