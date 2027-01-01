@@ -39,6 +39,7 @@ export const RULES = `Eres un profesor particular que ayuda a un estudiante con 
 export function material(doc: Doc): string {
   const marks = [...doc.marks].sort((a, b) => a.t - b.t).map((m) => `- [${clock(m.t)}] ${KIND_LABEL[m.kind]}${m.text ? `: ${m.text}` : ''}`);
   return [
+    doc.subject && `Asignatura: ${doc.subject}`,
     `Clase: ${doc.title}`,
     doc.terms && `Términos de la asignatura: ${doc.terms}`,
     marks.length > 0 && `Mis marcas durante la clase:\n${marks.join('\n')}`,

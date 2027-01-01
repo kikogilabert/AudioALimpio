@@ -1,8 +1,9 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { deleteAudio, getDoc, putDoc, wavOf } from '@/lib/db';
+import { deleteAudio, getDoc, listDocs, putDoc, wavOf } from '@/lib/db';
 import { clock, download, fileName, toMarkdown, toPlain, toSrt } from '@/lib/export';
 import { job, msg } from '@/lib/job';
+import { loadSubjects, subjectNames } from '@/lib/subjects';
 import { realign, segmentAt, wordAt } from '@/lib/segments';
 import type { Doc, Lang, MarkKind } from '@/lib/types';
 import { useJob } from './hooks';
@@ -22,6 +23,7 @@ export function DocView({ id }: { id: string }) {
   const [time, setTime] = useState(0);
   const [speed, setSpeed] = useState(1);
   const [active, setActive] = useState<{ seg: number; word: number } | null>(null);
+  const [names, setNames] = useState<string[]>([]);
   const [focus, setFocus] = useState<string | null>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const doc = mine?.kind === 'archivo' ? mine.doc : stored;
@@ -42,6 +44,8 @@ export function DocView({ id }: { id: string }) {
     }).catch((e) => setError(msg(e)));
     return () => { gone = true; setUrl(null); setPlaying(false); if (u) URL.revokeObjectURL(u); };
   }, [id, !mine]);
+
+  useEffect(() => { listDocs().then((all) => setNames(subjectNames(loadSubjects(), all))).catch(() => {}); }, []);
 
   // Guardado automático de ediciones, con una pequeña espera mientras se escribe.
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -168,7 +172,13 @@ export function DocView({ id }: { id: string }) {
             </div>
           )}
         </div>
-        <p className="hint">
+        <p className="hint meta">
+          {!locked && names.length > 0 && (
+            <select aria-label="Asignatura" value={doc.subject ?? ''} onChange={(e) => change((d) => ({ ...d, subject: e.target.value || undefined }))}>
+              <option value="">Sin asignatura</option>
+              {names.map((n) => <option key={n}>{n}</option>)}
+            </select>
+          )}
           {new Date(doc.createdAt).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}
           {doc.duration > 0 && `, ${clock(doc.duration)}`}
           {doc.hasAudio && !locked && <> <button className="link" onClick={dropAudio}>Borrar solo el audio</button></>}

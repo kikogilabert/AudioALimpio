@@ -32,6 +32,7 @@ El micrófono solo funciona en `localhost` o con HTTPS.
 | `lib/decode.ts` | Extrae el audio de archivos de audio y vídeo (Mediabunny) |
 | `lib/capture.ts` | Micrófono y audio de una pestaña |
 | `lib/segments.ts` | Párrafos, sincronía y edición sin perder los tiempos |
+| `lib/subjects.ts` | Asignaturas: nombres, idioma y palabras difíciles de cada una |
 | `lib/db.ts` | Guardado local: textos y audio en trozos de 5 s |
 | `public/engine/` | TinyASR compilado a WebAssembly y su worker |
 | `public/models/` | Modelos: español (`en-es-it-pt`), inglés (`en-ru-uk`), voz y párrafos |

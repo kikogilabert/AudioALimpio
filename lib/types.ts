@@ -9,6 +9,8 @@ export interface StudyResult { text: string; by: string; at: number; cut: boolea
 export interface Doc {
   id: string;
   title: string;
+  /** nombre de la asignatura, si tiene */
+  subject?: string;
   lang: Lang;
   terms: string;
   source: 'micro' | 'pestana' | 'archivo';

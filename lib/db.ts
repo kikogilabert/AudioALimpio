@@ -33,6 +33,22 @@ const range = (id: string) => IDBKeyRange.bound([id, 0], [id, Infinity]);
 export const listDocs = async () => (await run<Doc[]>('docs', 'readonly', (s) => s.getAll())).sort((a, b) => b.createdAt - a.createdAt);
 export const getDoc = (id: string) => run<Doc | undefined>('docs', 'readonly', (s) => s.get(id));
 export const putDoc = (d: Doc) => run('docs', 'readwrite', (s) => s.put(d));
+/** Cambia el nombre de una asignatura en todas sus clases; sin `to`, las deja sin asignatura. */
+export async function renameSubject(from: string, to?: string) {
+  const db = await open();
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction('docs', 'readwrite');
+    const cur = tx.objectStore('docs').openCursor();
+    cur.onsuccess = () => {
+      const c = cur.result;
+      if (!c) return;
+      if ((c.value as Doc).subject === from) c.update({ ...c.value, subject: to });
+      c.continue();
+    };
+    tx.oncomplete = () => resolve();
+    tx.onerror = tx.onabort = () => reject(tx.error);
+  });
+}
 export const deleteAudio = (id: string) => run('audio', 'readwrite', (s) => s.delete(range(id)));
 export async function deleteDoc(id: string) {
   await deleteAudio(id);

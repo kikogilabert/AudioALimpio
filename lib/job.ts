@@ -22,7 +22,7 @@ export interface JobState {
   /** el motor ha fallado pero la grabación sigue */
   warning: string | null;
 }
-export interface NewDoc { title: string; lang: Lang; terms: string }
+export interface NewDoc { title: string; subject?: string; lang: Lang; terms: string }
 
 const uid = () => crypto.randomUUID();
 
@@ -94,7 +94,7 @@ class JobStore {
   private blank(o: NewDoc, source: Doc['source']): Doc {
     const now = Date.now();
     return {
-      id: uid(), title: o.title, lang: o.lang, terms: o.terms, source, pass: source === 'archivo' ? 'completa' : 'directo',
+      id: uid(), title: o.title, subject: o.subject, lang: o.lang, terms: o.terms, source, pass: source === 'archivo' ? 'completa' : 'directo',
       status: 'en-curso', createdAt: now, updatedAt: now, duration: 0, hasAudio: true, segments: [], marks: [],
     };
   }

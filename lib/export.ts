@@ -28,7 +28,7 @@ export const toTimed = (doc: Doc) => doc.segments.map((s) => `[${clock(s.start)}
 export function toMarkdown(doc: Doc): string {
   const marks = marksBySegment(doc);
   const date = new Date(doc.createdAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
-  const out = [`# ${doc.title}`, `${date}. Duración: ${clock(doc.duration)}.`];
+  const out = [`# ${doc.title}`, `${doc.subject ? `${doc.subject}. ` : ''}${date}. Duración: ${clock(doc.duration)}.`];
   if (!doc.segments.length) for (const m of doc.marks) out.push(`> ${markLine(m)}`);
   doc.segments.forEach((s, i) => {
     out.push(`**${clock(s.start)}** ${textOf(s.words)}`);
