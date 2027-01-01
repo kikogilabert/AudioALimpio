@@ -3,6 +3,9 @@ export interface Word { text: string; start: number; end: number; join?: boolean
 export interface Segment { id: string; start: number; end: number; words: Word[] }
 export type MarkKind = 'importante' | 'duda' | 'nota';
 export interface Mark { id: string; t: number; kind: MarkKind; text: string }
+export type TaskId = 'apuntes' | 'preguntas' | 'dudas' | 'diapositivas';
+export type ProviderId = 'openai' | 'anthropic';
+export interface StudyResult { text: string; by: string; at: number; cut: boolean }
 export interface Doc {
   id: string;
   title: string;
@@ -19,6 +22,8 @@ export interface Doc {
   hasAudio: boolean;
   segments: Segment[];
   marks: Mark[];
+  /** lo que ha generado la IA, por tipo */
+  results?: Partial<Record<TaskId, StudyResult>>;
   /** versión anterior al repaso, para poder deshacerlo */
   previous?: { segments: Segment[]; pass: Doc['pass'] };
 }

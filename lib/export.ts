@@ -23,6 +23,8 @@ export function marksBySegment(doc: Pick<Doc, 'segments' | 'marks'>): Map<number
 
 export const toPlain = (doc: Doc) => doc.segments.map((s) => textOf(s.words)).join('\n\n') + '\n';
 
+export const toTimed = (doc: Doc) => doc.segments.map((s) => `[${clock(s.start)}] ${textOf(s.words)}`).join('\n');
+
 export function toMarkdown(doc: Doc): string {
   const marks = marksBySegment(doc);
   const date = new Date(doc.createdAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });

@@ -7,6 +7,7 @@ import { realign, segmentAt, wordAt } from '@/lib/segments';
 import type { Doc, Lang, MarkKind } from '@/lib/types';
 import { useJob } from './hooks';
 import { Notebook } from './Notebook';
+import { Study } from './Study';
 
 const SPEEDS = [1, 1.25, 1.5, 1.75, 2, 0.75];
 
@@ -77,20 +78,24 @@ export function DocView({ id }: { id: string }) {
   }, [playing, sync]);
   const seg = active?.seg ?? -1;
   useEffect(() => {
-    if (!playing || seg < 0) return;
+    if (!playing || seg < 0 || !follow.current) return;
     const el = document.getElementById(`p${seg}`), r = el?.getBoundingClientRect();
     if (el && r && (r.top < 80 || r.bottom > innerHeight - 140))
       el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }, [seg, playing]);
 
-  const toggle = useCallback(() => { const a = audio.current; if (a) a.paused ? void a.play() : a.pause(); }, []);
-  const seek = useCallback((t: number) => {
+  const toggle = useCallback(() => { const a = audio.current; follow.current = true; if (a) a.paused ? void a.play() : a.pause(); }, []);
+  // Al escuchar desde los apuntes de la IA, la página no se mueve: se seguiría leyendo en el mismo sitio.
+  const follow = useRef(true);
+  const seek = useCallback((t: number) => { follow.current = true; playAt(t); }, []);
+  const hear = useCallback((t: number) => { follow.current = false; playAt(t); }, []);
+  const playAt = (t: number) => {
     const a = audio.current;
     if (!a) return;
     a.currentTime = Math.max(0, t);
     sync();
     void a.play();
-  }, [sync]);
+  };
   const skip = (d: number) => { const a = audio.current; if (a) { a.currentTime = Math.max(0, a.currentTime + d); sync(); } };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -202,6 +207,7 @@ export function DocView({ id }: { id: string }) {
         </div>
       )}
 
+      {!locked && doc.segments.length > 0 && <Study doc={doc} change={change} onSeek={url ? hear : undefined} say={say} />}
       {!locked && doc.segments.length > 0 && (
         <p className="hint">¿Ves una errata? Pulsa Editar o haz doble clic en el párrafo.{url && ' Un clic en una palabra reproduce el audio desde ahí.'}</p>
       )}

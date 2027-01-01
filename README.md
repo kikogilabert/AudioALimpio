@@ -1,6 +1,6 @@
 # A limpio
 
-Transcribe clases en el navegador, en directo o desde una grabación, con [TinyASR](https://github.com/dkaraush/tinyasr). No hay servidor: Vercel solo sirve los archivos, y el audio y los textos se quedan en el navegador de cada persona (IndexedDB).
+Transcribe clases en el navegador, en directo o desde una grabación, con [TinyASR](https://github.com/dkaraush/tinyasr). No hay servidor: Vercel solo sirve los archivos, y el audio y los textos se quedan en el navegador de cada persona (IndexedDB). La única excepción es el texto que cada uno decida enviar a OpenAI o Anthropic con su propia clave.
 
 ## Publicar en Vercel
 
@@ -45,6 +45,11 @@ Si cambias los modelos, sube `MODELS_VERSION` en `lib/engine.ts`.
 - Capturar una pestaña requiere Chrome o Edge en ordenador.
 - No distingue quién habla. Las frases enteras en un idioma distinto del elegido pueden perderse.
 - Borrar los datos del navegador borra las transcripciones.
+
+## IA
+
+- **Copiar para tu IA:** genera un texto con instrucciones y la clase, sin clave. Las instrucciones están en `lib/study.ts`.
+- **Clave de API:** OpenAI o Anthropic (`lib/ai.ts`). La petición sale del navegador directa al proveedor. La clave solo se guarda si se marca la casilla, en ese navegador. La política CSP de `next.config.mjs` limita las conexiones a esos dos destinos.
 
 ## Licencias
 
